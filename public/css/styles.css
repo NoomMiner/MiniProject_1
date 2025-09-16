@@ -1,0 +1,36 @@
+body {
+    background-color: #FFFFFF;
+}
+
+.btn-primary {
+    background-color: #FFC107;
+    border-color: #b38a0d;
+}
+.btn-primary:hover {
+    background-color: #b38a0d;
+    border-color: #816308;
+}
+
+.card {
+    background-color: #C8E6C9;
+    width: 100%;
+}
+
+.navbar {
+    background-color: #4CAF50;
+}
+.navbar-brand {
+    color: white;
+    font-size: x-large;
+}
+.custom-col {
+    width: 70%;
+}
+
+hr {
+    border-top-style: hidden;
+}
+
+#form-card {
+    width: 70%;
+}

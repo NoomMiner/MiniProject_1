@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css"> 
+    <link rel="stylesheet" href="/css/styles.css">
+    <%- include("header.ejs")%>
+    <title>CS312 Miniproject</title>
+</head>
+<body>
+
+    <div class="row justify-content-center">
+        <div id="form-card" class="card shadow-sm mt-2">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Edit Post</h2>
+                <form action="/edit" method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title:</label>
+                        <input class="form-control" type="text" id="title" name="title" value="<%=post.title%>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Content:</label>
+                        <textarea class="form-control" id="content" name="content" required><%=post.content%></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <input type="hidden" name="id" value="<%=post.id%>">
+                        <button class="btn btn-primary" type="submit">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS312 Miniproject</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css"> 
+    <link rel="stylesheet" href="/css/styles.css">
+    <%- include("header.ejs")%>
+</head>
+<body>
+    <div class="nav-bar"></div>
+    <h1 class="text-center">Posts</h1>
+    <div class="">
+        <div class="row justify-content-center">
+        <div class="col-md-6">
+            <%blogPosts.forEach( (post) => {%>
+                <div class="col mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"><%=post.title%></h5>
+                            <h6 class="card-subtitle mb-2 text-muted"><%=post.dateString%></h6>
+                            <p class="card-text"><%=post.content%></p>
+                            <form action="/posts/action" method="POST" class="d-flex gap-2">
+                                <input type="hidden" name="id" value="<%=post.id%>">
+                                <button class="btn btn-danger btn-sm" name="action" value="remove">Remove</button>
+                                <button class="btn btn-primary btn-sm" name="action" value="edit">Edit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <%});%>
+        </div>
+        </div>
+        <hr class="hr my-5">
+        <div class="row justify-content-center">
+            <div id="form-card" class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Create Post</h2>
+                    <form action="/create" method="POST">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title:</label>
+                            <input class="form-control" type="text" id="title" name="title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content" class="form-label">Content:</label>
+                            <textarea class="form-control" id="content" name="content" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">Create Post</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
